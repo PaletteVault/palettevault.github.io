@@ -9,7 +9,7 @@
 import Layout from '../layouts/Layout.astro';
 import { APPS } from '../lib/apps.js';
 
-const site = Astro.site ?? new URL('https://palettevault.github.io');
+const site = Astro.site ?? new URL('https://palette-vault.com');
 
 const schema = [
   {
@@ -19,21 +19,23 @@ const schema = [
       { '@type': 'ListItem', position: 2, name: 'Apps' },
     ],
   },
-  ...APPS.filter((app) => app.status === 'live').map((app) => ({
-    '@type': 'SoftwareApplication',
-    name: app.name,
-    applicationCategory: 'DesignApplication',
-    operatingSystem: app.platform,
-    url: app.url,
-    description: app.summary,
-    screenshot: new URL(app.screenshot, site).href,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  })),
+  /*
+   * CollectionPage, not SoftwareApplication. Google requires a rating or a
+   * review on SoftwareApplication and reports an error without one, and
+   * inventing ratings is not an option.
+   */
+  {
+    '@type': 'CollectionPage',
+    name: 'Palette Vault apps',
+    description: 'Palette Vault as an installable app for Windows and Android.',
+    url: `${site.origin}/apps/`,
+    isPartOf: { '@id': `${site.origin}/#website` },
+  },
 ];
 ---
 
 <Layout
-	title='Palette Vault Apps for Windows and Android, Free Color Tools | Palette Vault'
+	title='Palette Vault Apps for Windows and Android'
 	description='Generate color palettes, extract them from any photo, and check contrast. Free on the Microsoft Store and Google Play.'
 	active='tools'
 	schema={schema}

@@ -61,12 +61,28 @@ const schema = [
 	},
 ];
 
+/*
+ * The brand is added only while the title still fits in a search result
+ * (about 60 characters). Longer post titles go out on their own.
+ */
+const brandedTitle = `${post.data.title}, Palette Vault`;
+const pageTitle = brandedTitle.length <= 60 ? brandedTitle : post.data.title;
+
+/*
+ * The next three posts by date, wrapping around at the end. The wrap is the
+ * point: it gives every post three incoming links besides the blog index.
+ */
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.published.getTime() - a.data.published.getTime());
+const position = allPosts.findIndex((entry) => entry.id === post.id);
+const morePosts = [...allPosts.slice(position + 1), ...allPosts.slice(0, position)].slice(0, 3);
+
 /** Only h2s: a three-level contents list on a 1500-word post is noise. */
 const toc = headings.filter((heading) => heading.depth === 2);
 ---
 
 <Layout
-	title={`${post.data.title}, Palette Vault`}
+	title={pageTitle}
 	description={post.data.description}
 	image={post.data.image?.src}
 	imageWidth={post.data.image?.width}
@@ -136,6 +152,20 @@ const toc = headings.filter((heading) => heading.depth === 2);
 			> confirms whether a pair is legible. Or browse the{' '}
 			<a href='/palettes/'>palette catalog</a> to see the maths applied at scale.
 		</p>
+		{
+			morePosts.length > 0 && (
+				<>
+					<h2>More from the blog</h2>
+					<ul>
+						{morePosts.map((entry) => (
+							<li>
+								<a href={`/blog/${entry.id}/`}>{entry.data.title}</a>
+							</li>
+						))}
+					</ul>
+				</>
+			)
+		}
 		<p><a href='/blog/'>← All posts</a></p>
 	</footer>
 </Layout>

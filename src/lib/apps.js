@@ -26,7 +26,7 @@ export const APPS = [
     status: 'live',
     url: WINDOWS_APP_URL,
     cta: 'Get it from Microsoft',
-    screenshot: '/apps/windows-app.png',
+    screenshot: '/apps/windows-app.webp',
     screenshotAlt:
       'The Palette Vault desktop app showing a grid of generated four-color palettes',
     summary:

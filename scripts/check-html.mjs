@@ -136,7 +136,7 @@ const CHECKS = [
  *    - nothing had ever confirmed the sitemap and the built output agree.
  * ========================================================================== */
 
-const ORIGIN = 'https://palettevault.github.io';
+const ORIGIN = 'https://palette-vault.com';
 
 /** Every path a browser can actually fetch from this build. */
 function buildIndex(files) {

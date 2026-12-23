@@ -119,7 +119,12 @@ export function getFirstRows(base, count = SSG_BATCH) {
  * than constants: shrink the library, move to a host with rewrite rules, or
  * stop offering addresses for palettes that have no page.
  */
-export const PRERENDER_PALETTES = 10_000;
+/*
+ * Has to stay above the library size: 10 000 generated palettes plus the ones
+ * in scripts/added-palettes.json. The window is cut from the newest end, so if
+ * the library outgrows it the OLDEST palettes lose their pages and answer 404.
+ */
+export const PRERENDER_PALETTES = 12_000;
 
 /**
  * Rows for pre-rendered palette pages, taken from the top of the New feed.

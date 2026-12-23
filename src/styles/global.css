@@ -1986,6 +1986,14 @@ button {
 	font-size: 0.88em;
 }
 
+/* Images carry width and height attributes, so both rules are needed: the first
+   stops them overflowing a phone screen, the second keeps their proportions. */
+.post__body img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
 .post__body blockquote {
 	margin: 1.75em 0;
 	padding: 18px 22px;

@@ -21,7 +21,7 @@ import { hexToOklch } from '../../lib/oklch.js';
 import { COLORS } from '../../lib/colors.js';
 import { nearestColor } from '../../lib/nearest-color.js';
 
-const site = Astro.site ?? new URL('https://palettevault.github.io');
+const site = Astro.site ?? new URL('https://palette-vault.com');
 
 const index = COLORS.map((color) => ({ hex: color.hex, slug: color.slug, name: color.name }));
 

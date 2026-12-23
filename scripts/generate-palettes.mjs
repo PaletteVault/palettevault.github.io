@@ -29,7 +29,7 @@
  * ============================================================================
  */
 
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -560,6 +560,25 @@ async function main() {
   palettes.forEach((p, i) => {
     p.id = i + 1;
   });
+
+  /* --- 9.2b Added palettes ------------------------------------------------
+   * The only safe way to grow the library. Entries in added-palettes.json are
+   * numbered after the generated set, so every existing id, URL and like
+   * counter stays where it is. Append new entries to the END of that file and
+   * never reorder or delete old ones.
+   */
+  const added = JSON.parse(await readFile(join(__dirname, 'added-palettes.json'), 'utf8'));
+  for (const { colors, tags } of added) {
+    const key = colors.join('');
+    if (seen.has(key)) throw new Error(`added-palettes.json: duplicate palette ${key}`);
+    seen.add(key);
+    palettes.push({
+      id: palettes.length + 1,
+      colors,
+      tags: deriveTags(colors, { tags }).filter((t) => KNOWN_TAGS.has(t)),
+    });
+  }
+  console.log(`   + ${added.length} added palettes`);
 
   /* --- 9.3 Rebuild the data directory from scratch ----------------------
    * Best effort: on some filesystems (network or mounted volumes) unlink may

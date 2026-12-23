@@ -155,7 +155,12 @@ function getBlogSlugs() {
           const body = readFileSync(join(candidate, name), 'utf8');
           return !/^draft:\s*true\s*$/m.test(body);
         })
-        .map((name) => name.replace(/\.md$/, ''));
+        .map((name) => {
+          // A `slug` in the frontmatter overrides the file name in Astro, so
+          // the file name alone can advertise an address that answers 404.
+          const front = readFileSync(join(candidate, name), 'utf8').split(/^---\s*$/m)[1] ?? '';
+          return front.match(/^slug:\s*['"]?([^'"\s]+)/m)?.[1] ?? name.replace(/\.md$/, '');
+        });
     }
     const parent = dirname(dir);
     if (parent === dir) break;

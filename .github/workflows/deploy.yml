@@ -115,7 +115,7 @@ jobs:
 
       - name: Build
         env:
-          SITE_URL: https://palettevault.github.io
+          SITE_URL: https://palette-vault.com
         run: npm run build
 
       # Catches the two failures that are otherwise invisible until someone

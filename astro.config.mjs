@@ -10,7 +10,7 @@ import { defineConfig } from 'astro/config';
  * (github.io/<repo>/) would need `base: '/<repo>'` and every absolute path in
  * the code adjusted to match, a good reason to prefer the root repo.
  */
-const SITE = process.env.SITE_URL ?? 'https://palettevault.github.io';
+const SITE = process.env.SITE_URL ?? 'https://palette-vault.com';
 
 export default defineConfig({
   // Fully static: hundreds of thousands of palettes live in /public and load

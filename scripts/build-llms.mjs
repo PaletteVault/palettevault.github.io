@@ -29,7 +29,7 @@ import { COLORS } from '../src/lib/colors.js';
 import { TOOLS, TAG_LANDING_PAGES } from '../src/lib/routes.server.js';
 import { getMeta } from '../src/lib/data.server.js';
 
-const ORIGIN = process.env.SITE_URL ?? 'https://palettevault.github.io';
+const ORIGIN = process.env.SITE_URL ?? 'https://palette-vault.com';
 
 /**
  * Strip anything a plain-text file cannot carry safely.
@@ -179,7 +179,9 @@ function blogPosts() {
           const front = body.slice(0, body.indexOf('---', 3));
           const title = front.match(/^title:\s*['"]?(.+?)['"]?\s*$/m)?.[1] ?? name;
           const draft = /^draft:\s*true\s*$/m.test(front);
-          return { slug: name.replace(/\.md$/, ''), title, draft };
+          // Astro lets a frontmatter `slug` override the file name.
+          const slug = front.match(/^slug:\s*['"]?([^'"\s]+)/m)?.[1] ?? name.replace(/\.md$/, '');
+          return { slug, title, draft };
         })
         .filter((post) => !post.draft);
     }
